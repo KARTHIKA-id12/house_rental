@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Bookings</h3>
+<ul class="list-group">
+  {% for b in bookings %}
+    <li class="list-group-item">
+      Property: {{ b.property.title }} | Tenant: {{ b.tenant.name }} | Status: {{ b.status }}
+      {% if current_user.role=='owner' and b.property.owner_id==current_user.id and b.status=='requested' %}
+        <form style="display:inline" method="post" action="/bookings/{{ b.id }}/action?act=approve"><button class="btn btn-sm btn-success">Approve</button></form>
+        <form style="display:inline" method="post" action="/bookings/{{ b.id }}/action?act=reject"><button class="btn btn-sm btn-danger">Reject</button></form>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

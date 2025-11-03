@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <h3 class="mb-3">AI Chat</h3>
+    <div id="log" class="border rounded p-3 mb-3 bg-white" style="min-height:220px"></div>
+    <form id="chatForm" class="d-flex gap-2">
+      <input class="form-control" name="message" placeholder="Ask about rent, areas, or tips..." required>
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+  </div>
+</div>
+<script>
+const log = document.getElementById('log');
+document.getElementById('chatForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const form = Object.fromEntries(new FormData(e.target).entries());
+  const userText = form.message;
+  log.insertAdjacentHTML('beforeend', `<div><strong>You:</strong> ${userText}</div>`);
+  e.target.reset();
+  const res = await fetch('', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({message:userText})});
+  const data = await res.json();
+  if(!res.ok){ alert(data.message || 'Chat error'); return; }
+  log.insertAdjacentHTML('beforeend', `<div class="mt-2"><strong>Bot:</strong> ${data.reply || ''}</div>`);
+  log.scrollTop = log.scrollHeight;
+});
+</script>
+{% endblock %}
+

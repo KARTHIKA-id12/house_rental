@@ -1,0 +1,21 @@
+/* Lightweight theme tweaks */
+body { background: #f8fafc; }
+.card { border: 0; border-radius: 14px; box-shadow: 0 6px 18px rgba(2,6,23,0.06); }
+.card.property-card:hover{ transform: translateY(-2px); box-shadow: 0 10px 24px rgba(2,6,23,0.12); transition: .2s ease-in-out; }
+.card .card-title { font-weight: 600; }
+.btn { border-radius: 10px; }
+.navbar .nav-link { color: #cbd5e1; }
+.navbar .nav-link:hover { color: #fff; }
+.hero h1 { letter-spacing: .3px; }
+/* Hero base if not present via CDN */
+.hero { background: linear-gradient(135deg,#4f46e5 0%, #06b6d4 100%); color:#fff; border-radius:18px; padding:56px 32px; }
+/* Subtle entrance animation */
+@keyframes fadeUp { from { opacity:0; transform: translateY(10px);} to { opacity:1; transform: translateY(0);} }
+.fade-up { animation: fadeUp .6s ease both; }
+.feature-tile { padding:8px 6px; border-left:3px solid #e2e8f0; }
+.form-control, .form-select { border-radius: 10px; }
+/* Accent colors */
+.btn-primary{ background:#2563eb; border-color:#2563eb; }
+.btn-primary:hover{ background:#1e40af; border-color:#1e40af; }
+.btn-outline-primary{ color:#2563eb; border-color:#2563eb; }
+.btn-outline-primary:hover{ color:#fff; background:#2563eb; }

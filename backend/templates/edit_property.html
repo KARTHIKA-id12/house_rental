@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Edit Property</h3>
+<form id="editForm">
+  <input type="hidden" name="id" value="{{ p.id }}">
+  <div class="mb-3"><label>Title</label><input class="form-control" name="title" value="{{ p.title }}"></div>
+  <div class="mb-3"><label>Description</label><textarea class="form-control" name="description">{{ p.description }}</textarea></div>
+  <div class="mb-3"><label>Rent</label><input class="form-control" name="rent" value="{{ p.rent }}" type="number"></div>
+  <button class="btn btn-primary" type="submit">Save</button>
+</form>
+<script>
+document.getElementById('editForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const form = Object.fromEntries(new FormData(e.target).entries());
+  const res = await fetch('', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(form)});
+  const data = await res.json();
+  alert(data.message);
+  if(res.ok) window.location='/properties/'+form.id;
+});
+</script>
+{% endblock %}

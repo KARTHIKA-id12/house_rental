@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>All Properties</h3>
+<form method="get" class="mb-3">
+  <input class="form-control mb-2" name="city" placeholder="City">
+  <div class="d-flex">
+    <input class="form-control me-2" name="min_rent" placeholder="Min Rent">
+    <input class="form-control" name="max_rent" placeholder="Max Rent">
+  </div>
+  <button class="btn btn-primary mt-2">Filter</button>
+  <input type="hidden" name="page" value="{{ page or 1 }}">
+
+</form>
+<div class="row">
+  {% for p in properties %}
+    <div class="col-md-4">
+      <div class="card property-card mb-3">
+        <div class="card-body">
+          <h5>{{ p.title }}</h5>
+          <p>{{ p.description }}</p>
+          <p><strong>City:</strong> {{ p.city or '—' }} | <strong>Rent:</strong> ₹{{ p.rent }}</p>
+          <a href="/properties/{{ p.id }}" class="btn btn-sm btn-primary">View</a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% if pages and pages > 1 %}
+<nav class="mt-3">
+  <ul class="pagination">
+    {% for i in range(1, pages+1) %}
+    <li class="page-item {% if i == page %}active{% endif %}"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+    {% endfor %}
+  </ul>
+  </nav>
+{% endif %}
+{% endblock %}

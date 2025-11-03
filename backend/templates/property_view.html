@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ p.title }}</h3>
+<p>{{ p.description }}</p>
+<p><strong>City:</strong> {{ p.city or '—' }} | <strong>Rent:</strong> ₹{{ p.rent }}</p>
+<p><strong>Area:</strong> {{ p.area }} sqft | <strong>Rooms:</strong> {{ p.rooms }}</p>
+{% if current_user.is_authenticated and current_user.role=='tenant' %}
+  <form id="bookForm" method="post" action="/bookings/request/{{ p.id }}">
+    <button class="btn btn-primary" type="submit">Request Booking</button>
+  </form>
+{% endif %}
+{% endblock %}

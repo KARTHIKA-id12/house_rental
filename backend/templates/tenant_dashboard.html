@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Tenant Dashboard</h3>
+<div class="mb-3 d-flex gap-2">
+  <a class="btn btn-primary" href="/properties/list">Search Properties</a>
+  <a class="btn btn-outline-primary" href="/ai/predict">Predict Rent</a>
+  <a class="btn btn-outline-secondary" href="/bookings/my">My Bookings</a>
+</div>
+<h5 class="mt-4">Recent Bookings</h5>
+<ul class="list-group">
+  {% for b in bookings %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      #{{ b.id }} • {{ b.property.title if b.property else 'Property' }}
+      <span class="badge bg-secondary">{{ b.status }}</span>
+    </li>
+  {% else %}
+    <li class="list-group-item">No bookings yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+

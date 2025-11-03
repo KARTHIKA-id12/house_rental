@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Login</h3>
+<form id="loginForm">
+  <div class="mb-3"><label>Email</label><input class="form-control" name="email" required></div>
+  <div class="mb-3"><label>Password</label><input class="form-control" type="password" name="password" required></div>
+  <button class="btn btn-primary" type="submit">Login</button>
+</form>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const form = Object.fromEntries(new FormData(e.target).entries());
+  const res = await fetch('', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(form)});
+  const data = await res.json();
+  if(!res.ok){ alert(data.message); return; }
+  const dest = data.redirect || '/';
+  window.location = dest;
+});
+</script>
+{% endblock %}

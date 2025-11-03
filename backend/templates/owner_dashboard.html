@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">Owner Dashboard</h3>
+<div class="mb-3 d-flex gap-2">
+  <a class="btn btn-primary" href="/properties/add">Add Property</a>
+  <a class="btn btn-outline-primary" href="/bookings/my">View Bookings</a>
+  <a class="btn btn-outline-secondary" href="/properties/list">Browse (public)</a>
+  <small class="text-muted">Submit new listings for admin approval.</small>
+  </div>
+<div class="row">
+  {% for p in properties %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ p.title }}</h5>
+        <div class="mb-2">City: {{ p.city }} | Rent: ₹{{ p.rent }}</div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-sm btn-outline-primary" href="/properties/{{ p.id }}/edit">Edit</a>
+          <form method="post" action="/properties/{{ p.id }}/delete" onsubmit="return confirm('Delete?')">
+            <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h5 class="mt-4">Booking Requests</h5>
+<ul class="list-group">
+  {% for b in pending_bookings %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        #{{ b.id }} • {{ b.property.title if b.property else 'Property' }}
+        <span class="ms-2 badge bg-secondary">{{ b.status }}</span>
+      </div>
+      <div class="d-flex gap-2">
+        <form method="post" action="/bookings/{{ b.id }}/action?act=approve">
+          <button class="btn btn-sm btn-success" type="submit">Approve</button>
+        </form>
+        <form method="post" action="/bookings/{{ b.id }}/action?act=reject">
+          <button class="btn btn-sm btn-outline-danger" type="submit">Reject</button>
+        </form>
+      </div>
+    </li>
+  {% else %}
+    <li class="list-group-item">No booking requests yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+

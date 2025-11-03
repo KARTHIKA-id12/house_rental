@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-7">
+    <h3 class="mb-3">AI Rent Prediction</h3>
+    <form id="predForm" class="row g-3">
+      <div class="col-md-6"><label class="form-label">Size (sqft)</label><input class="form-control" name="area" required></div>
+      <div class="col-md-6"><label class="form-label">BHK</label><input class="form-control" name="rooms" type="number" min="1" required></div>
+      <div class="col-md-6"><label class="form-label">Bathrooms</label><input class="form-control" name="bathrooms" type="number" min="1" value="1"></div>
+      <div class="col-md-6"><label class="form-label">City</label>
+        <select class="form-select" name="city">
+          <option>Bengaluru</option>
+          <option>Chennai</option>
+          <option>Hyderabad</option>
+          <option>Mumbai</option>
+          <option>Pune</option>
+          <option>Delhi</option>
+          <option>Kolkata</option>
+        </select>
+      </div>
+      <div class="col-md-6"><label class="form-label">Location / Locality</label><input class="form-control" name="location" placeholder="e.g., MG Road"></div>
+      <div class="col-md-6"><label class="form-label">Area Type</label>
+        <select class="form-select" name="area_type">
+          <option>Super Area</option>
+          <option>Carpet Area</option>
+          <option>Built Area</option>
+        </select>
+      </div>
+      <div class="col-md-6"><label class="form-label">Floor</label>
+        <select class="form-select" name="floor">
+          <option>Ground out of 2</option>
+          <option>1 out of 3</option>
+          <option>2 out of 4</option>
+          <option>3 out of 5</option>
+        </select>
+      </div>
+      <div class="col-md-6"><label class="form-label">Furnishing</label>
+        <select class="form-select" name="furnishing">
+          <option>Unfurnished</option>
+          <option>Semi-Furnished</option>
+          <option>Furnished</option>
+        </select>
+      </div>
+      <div class="col-md-6"><label class="form-label">Tenant Preferred</label>
+        <select class="form-select" name="tenant_type">
+          <option>Bachelors</option>
+          <option>Family</option>
+          <option>Bachelors/Family</option>
+        </select>
+      </div>
+      <div class="col-md-6"><label class="form-label">Point of Contact</label>
+        <select class="form-select" name="point_of_contact">
+          <option>Contact Owner</option>
+          <option>Contact Agent</option>
+          <option>Contact Builder</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">Predict</button>
+      </div>
+    </form>
+  </div>
+  <div class="col-lg-5 mt-4 mt-lg-0">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Estimated Monthly Rent</h5>
+        <div id="res" class="display-6">—</div>
+        <small id="meta" class="text-muted"></small>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('predForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const form = Object.fromEntries(new FormData(e.target).entries());
+  const res = await fetch('', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(form)});
+  const data = await res.json();
+  if (!res.ok) { alert(data.message || 'Prediction failed'); return; }
+  document.getElementById('res').innerText = data.predicted_rent || '—';
+  document.getElementById('meta').innerText = data.status || '';
+});
+</script>
+{% endblock %}
