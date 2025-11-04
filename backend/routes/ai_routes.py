@@ -38,7 +38,7 @@ def chat():
         user_msg = data.get('message','')
         if not user_msg:
             return jsonify({'status':'error','message':'Empty message'}), 400
-        api_key = os.environ.get('GEMINI_API_KEY', 'AIzaSyCoF1H5iA6Wjqcnllg799NVdFJcKBe8K38')
+        api_key = os.environ.get('GEMINI_API_KEY', 'paste your key here')
         try:
             payload = {
                 'contents': [

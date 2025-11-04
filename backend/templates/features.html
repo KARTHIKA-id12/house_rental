@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <h2 class="mb-3">🏠 Main Features Overview</h2>
+    <div class="list-group shadow-sm">
+      <div class="list-group-item">
+        <h5>🔐 Authentication System (SQLite-based)</h5>
+        <ul class="mb-0">
+          <li>Tenant – search, predict rent, book houses</li>
+          <li>Owner – list/update properties, view bookings</li>
+          <li>Admin – manage users, properties, bookings</li>
+        </ul>
+      </div>
+      <div class="list-group-item">
+        <h5>🧠 Machine Learning Rent Prediction</h5>
+        <p class="mb-1">Predicts rent from size, BHK, bathrooms, city, locality, furnishing, tenant type.</p>
+        <a class="btn btn-outline-primary btn-sm" href="/ai/predict">Try Prediction</a>
+      </div>
+      <div class="list-group-item">
+        <h5>🏡 Property Management (CRUD)</h5>
+        <p class="mb-1">Owners add or edit listings; tenants browse and view details.</p>
+        <a class="btn btn-outline-primary btn-sm" href="/properties/list">Browse Properties</a>
+      </div>
+      <div class="list-group-item">
+        <h5>📅 Booking System</h5>
+        <p class="mb-0">Tenants request bookings; owners approve; admin oversight.</p>
+      </div>
+      <div class="list-group-item">
+        <h5>💬 AI Chatbot (optional)</h5>
+        <p class="mb-0">Pluggable route for tips and market insights (Gemini-ready).</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4 mt-4 mt-lg-0">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Get Started</h5>
+        <p>Use the platform anonymously to explore and predict, or create an account to list and book.</p>
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary" href="/properties/list">Browse</a>
+          <a class="btn btn-outline-primary" href="/ai/predict">Predict</a>
+          {% if not current_user.is_authenticated %}
+            <a class="btn btn-warning" href="/auth/signup">Signup</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
